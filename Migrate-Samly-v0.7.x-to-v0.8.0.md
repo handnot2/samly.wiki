@@ -9,7 +9,7 @@ the IdP id (some meaningful name defined in config).
 +   Switch to the updated config parameters:
     ```elixir
     config :samly, Samly.Provider,
-      base_url: "http://samly.howto:4003/sso",
+      base_url: "http://samly.howto:4003/sso", # use your info
       service_providers: [
         %{
           id: "sp1",
@@ -20,10 +20,10 @@ the IdP id (some meaningful name defined in config).
       ],
       identity_providers: [
         %{
-          id: "idp1",   # use this in the URL in place of <idp-id>
+          id: "idp1",   # any name you want to use - <idp-id> in the URL
           sp_id: "sp1",
-          metadata_file: "idp_metadata.xml",
-          #pre_session_create_pipeline: SamlyHowtoWeb.Plugs.SamlyPipeline,
+          metadata_file: "idp_metadata.xml", # use correct file name
+          #pre_session_create_pipeline: SamlyHowtoWeb.Plugs.SamlyPipeline, # optional - your pipeline module here
           use_redirect_for_req: false,
           sign_requests: true,
           sign_metadata: true,
