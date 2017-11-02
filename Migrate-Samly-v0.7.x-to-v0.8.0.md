@@ -94,3 +94,6 @@ config :samly, Samly.Provider,
 +   If `entity_id` is not defined, `Samly` will use the metadata URL as the entity id (`<base-url>/sso/sp/metadata/<idp-id>` or `<base-url>/sso/sp/metadata`)
 
 +   Update the SP SAML endpoint URL (with or without the idp-id) in the service provider registration in IdP
+
++   The signed-in user assertion attributes, custom attributes etc are now binary keys instead of atoms.
+    So, instead of calling `Samly.get_attribute(assertion, :uid)` use `Samly.get_attribute(assertion, "uid")`
