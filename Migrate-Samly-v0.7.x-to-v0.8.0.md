@@ -96,3 +96,7 @@ config :samly, Samly.Provider,
 
 +   The signed-in user assertion attributes, custom attributes etc are now binary keys instead of atoms.
     So, instead of calling `Samly.get_attribute(assertion, :uid)` use `Samly.get_attribute(assertion, "uid")`
+
++   If `samly_simplesaml` repo is used as the development Identity Provider, make sure to use tag v0.2 and above.
+    Run `build.sh` in that repo to build the Docker image first, update the `setup/params/params.yml` with
+    appropriate information and start/restart docker-compose.
