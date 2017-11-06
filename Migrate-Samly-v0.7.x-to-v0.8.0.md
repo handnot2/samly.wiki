@@ -3,7 +3,6 @@
 Samly v0.8.0 adds support for multiple IdPs. The IdPs used in Samly must now be assigned an id in the config. This idp-id must be present in the endpoint URLs either as URL path segment at the end of the URL or as the subdomain in the DNS hostname in the URL.
 
 +   Update dependency version in `mix.exs`
-    -   `{:samly, git: "https://github.com/handnot2/samly.git", branch: "multi_idp"}`
     -   `{:samly, "~> 0.8"}` when this becomes available on hex.pm
 +   Switch to the updated config parameters:
 
@@ -89,7 +88,7 @@ config :samly, Samly.Provider,
 |:-----|:----|
 | `/sso/auth/signin/<idp-id>` | `/sso/auth/signin` |
 | `/sso/auth/signout/<idp-id>` | `/sso/auth/signout` |
-| `/sso/sp/metadata/<idp-id>` | `/sso/sp/metada` |
+| `/sso/sp/metadata/<idp-id>` | `/sso/sp/metadata` |
 
 +   If `entity_id` is not defined, `Samly` will use the metadata URL as the entity id (`<base-url>/sso/sp/metadata/<idp-id>` or `<base-url>/sso/sp/metadata`)
 
